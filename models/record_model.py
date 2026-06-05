@@ -2,7 +2,7 @@
 流水记录数据模型
 """
 from dataclasses import dataclass, asdict, field
-from typing import Optional
+from typing import Optional, Tuple
 
 
 @dataclass
@@ -25,7 +25,7 @@ class RecordModel:
     def from_dict(cls, data: dict) -> 'RecordModel':
         return cls(**data)
     
-    def validate(self) -> tuple[bool, str]:
+    def validate(self) -> Tuple[bool, str]:
         """校验数据合法性，返回 (是否通过, 错误信息)"""
         if not self.date or self.date.strip() == "":
             return False, "交易时间不能为空"
