@@ -1,13 +1,12 @@
 """
 主窗口视图
 """
-from PySide6.QtWidgets import (
+from qt_compat import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
     QLabel, QLineEdit, QPushButton, QTextEdit, QMessageBox,
-    QFileDialog, QSplitter, QApplication
+    QFileDialog, QSplitter, QApplication,
+    Qt, Signal, QKeySequence, QShortcut
 )
-from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QClipboard, QKeySequence, QShortcut
 
 from views.record_form import RecordForm
 from views.record_table import RecordTable

@@ -8,14 +8,13 @@ import os
 # 将项目目录添加到路径
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from PySide6.QtWidgets import QApplication
-from PySide6.QtCore import Qt
+from qt_compat import QApplication, setup_highdpi
 from controllers.main_controller import MainController
 
 
 def main():
-    # 启用高DPI支持
-    QApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
+    # 启用高DPI支持（PySide6下生效）
+    setup_highdpi(None)
     
     app = QApplication(sys.argv)
     app.setApplicationName("执法笔录流水辅助生成系统")

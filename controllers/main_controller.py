@@ -2,7 +2,6 @@
 主控制器
 """
 import os
-from PySide6.QtWidgets import QApplication
 from models.case_model import CaseModel
 from models.record_model import RecordModel
 from services.case_service import CaseService

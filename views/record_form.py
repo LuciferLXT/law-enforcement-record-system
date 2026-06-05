@@ -1,12 +1,11 @@
 """
 流水录入表单视图
 """
-from PySide6.QtWidgets import (
+from qt_compat import (
     QWidget, QFormLayout, QLineEdit, QDoubleSpinBox,
-    QDateTimeEdit, QHBoxLayout, QPushButton, QGroupBox, QVBoxLayout
+    QDateTimeEdit, QHBoxLayout, QPushButton, QGroupBox, QVBoxLayout,
+    Qt, Signal, QDateTime, QKeyEvent
 )
-from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QKeyEvent
 from models.record_model import RecordModel
 
 
@@ -117,7 +116,6 @@ class RecordForm(QWidget):
     
     def set_record(self, record: RecordModel):
         """填充表单数据（用于编辑）"""
-        from PySide6.QtCore import QDateTime
         dt = QDateTime.fromString(record.date, "yyyy-MM-dd HH:mm:ss")
         if dt.isValid():
             self.date_edit.setDateTime(dt)
@@ -142,7 +140,6 @@ class RecordForm(QWidget):
     
     def clear_form(self):
         """清空表单"""
-        from PySide6.QtCore import QDateTime
         self.date_edit.setDateTime(QDateTime.currentDateTime())
         self.payer_name_edit.clear()
         self.payer_account_edit.clear()

@@ -1,11 +1,11 @@
 """
 流水记录表格视图
 """
-from PySide6.QtWidgets import (
+from qt_compat import (
     QWidget, QVBoxLayout, QTableWidget, QTableWidgetItem,
-    QAbstractItemView, QHeaderView, QMenu
+    QAbstractItemView, QHeaderView, QMenu,
+    Qt, Signal
 )
-from PySide6.QtCore import Qt, Signal
 from typing import List
 from models.record_model import RecordModel
 
