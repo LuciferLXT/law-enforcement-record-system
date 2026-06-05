@@ -44,15 +44,19 @@ class TranscriptService:
         has_counterparty = (record.counterparty_name and record.counterparty_name.strip() != "") or \
                            (record.counterparty_account and record.counterparty_account.strip() != "")
         
+        # 机构字段处理（为空则不显示括号）
+        payer_org_part = f"（{record.payer_org}）" if record.payer_org else ""
+        
         if has_counterparty:
             # 标准格式
             counterparty_name = record.counterparty_name if record.counterparty_name else ""
             counterparty_account = record.counterparty_account if record.counterparty_account else ""
-            return f"第{index}笔：{dt_str}通过（{record.payer_name}）（{record.payer_account}）转账给（{counterparty_name}）（{counterparty_account}）{amount_str}元。"
+            counterparty_org_part = f"（{record.counterparty_org}）" if record.counterparty_org else ""
+            return f"第{index}笔：{dt_str}通过 {record.payer_name} {record.payer_account}{payer_org_part} 转账给 {counterparty_name} {counterparty_account}{counterparty_org_part} {amount_str}元。"
         else:
             # 特殊格式（无交易对手方，以交易单号为准）
             trade_no = record.trade_no if record.trade_no else ""
-            return f"第{index}笔：{dt_str}通过（{record.payer_name}）（{record.payer_account}）转账。交易单号{trade_no}完成转账{amount_str}元。"
+            return f"第{index}笔：{dt_str}通过 {record.payer_name} {record.payer_account}{payer_org_part}转账，交易单号{trade_no}完成转账{amount_str}元。"
     
     @classmethod
     def generate_transcript(cls, records: List[RecordModel]) -> str:
